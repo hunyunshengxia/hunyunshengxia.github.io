@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jin · 个人主页</title>
+<meta name="description" content="机械工程方向 · 个人主页" />
+<style>
+  :root{
+    --bg:#0b0f14;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09);
+    --text:#e6edf3;
+    --muted:#9aa7b4;
+    --accent:#58a6ff;
+    --accent2:#3fb950;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(600px circle at 15% -10%, rgba(88,166,255,.18), transparent 60%),
+      radial-gradient(500px circle at 90% 10%, rgba(63,185,80,.12), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:72px 24px 64px}
+
+  /* Hero */
+  .hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+  .avatar{
+    width:88px;height:88px;border-radius:50%;
+    background:linear-gradient(135deg,rgba(88,166,255,.9),rgba(63,185,80,.85));
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;font-weight:700;color:#06121f;
+    box-shadow:0 0 0 1px rgba(255,255,255,.12),0 12px 32px rgba(88,166,255,.22);
+    flex-shrink:0;
+  }
+  h1{font-size:34px;letter-spacing:.5px;line-height:1.25}
+  .sub{color:var(--muted);font-size:15px;margin-top:6px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:14px;padding:4px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    font-size:12.5px;color:var(--muted);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+
+  /* Sections */
+  section{margin-bottom:44px}
+  .label{
+    font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:16px;font-weight:600;
+  }
+  p.lead{font-size:16.5px;color:#c9d4df}
+  p.lead b{color:#fff;font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(88,166,255,.45);background:rgba(88,166,255,.06)}
+  .card h3{font-size:15.5px;margin-bottom:6px;font-weight:600}
+  .card p{font-size:13.8px;color:var(--muted);line-height:1.65}
+
+  .tags{display:flex;flex-wrap:wrap;gap:9px}
+  .tag{
+    font-size:13px;padding:6px 13px;border-radius:8px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    color:#c2ced9;transition:color .2s,border-color .2s;
+  }
+  .tag:hover{color:#fff;border-color:rgba(88,166,255,.5)}
+
+  .contact{display:flex;flex-wrap:wrap;gap:12px}
+  .contact a, .contact span{
+    display:inline-flex;align-items:center;gap:8px;
+    text-decoration:none;color:var(--text);font-size:14px;
+    padding:11px 18px;border-radius:11px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    transition:all .2s ease;
+  }
+  .contact a:hover{border-color:rgba(88,166,255,.55);background:rgba(88,166,255,.09);transform:translateY(-2px)}
+  .contact span{color:var(--muted)}
+
+  footer{
+    margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:13px;color:#6e7b88;
+  }
+  footer a{color:#8b98a5;text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  .fade{opacity:0;transform:translateY(14px);animation:fadeUp .7s ease forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  @media (max-width:600px){
+    .wrap{padding:48px 18px 48px}
+    h1{font-size:27px}
+    .avatar{width:72px;height:72px;font-size:28px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero fade d1">
+    <div class="avatar">J</div>
+    <div>
+      <h1>Jin</h1>
+      <div class="sub">机械工程方向 · 在读本科生</div>
+      <div class="badge"><span class="dot"></span>正在学习 · 记录我的工程之路</div>
+    </div>
+  </div>
+
+  <section class="fade d1">
+    <div class="label">关于我</div>
+    <p class="lead">
+      我是 <b>Jin</b>，一个在学机械工程的学生。喜欢把图纸上的结构和代码里的逻辑对上号，
+      习惯用拆解的方式理解机械系统，也在慢慢学会用工具把想法做成能跑、能看的东西。
+    </p>
+  </section>
+
+  <section class="fade d2">
+    <div class="label">方向与技能</div>
+    <div class="grid">
+      <div class="card">
+        <h3>机械设计</h3>
+        <p>机械制图、公差配合、三维建模与装配，正在系统练习 SolidWorks / AutoCAD 出图。</p>
+      </div>
+      <div class="card">
+        <h3>编程基础</h3>
+        <p>C 语言入门、Python 脚本，用代码处理数据、画图，慢慢补齐编程能力。</p>
+      </div>
+      <div class="card">
+        <h3>工具链</h3>
+        <p>Git / GitHub 版本管理，Markdown 记录笔记，习惯把过程留痕。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade d3">
+    <div class="label">关键词</div>
+    <div class="tags">
+      <span class="tag">机械制图</span>
+      <span class="tag">SolidWorks</span>
+      <span class="tag">AutoCAD</span>
+      <span class="tag">C 语言</span>
+      <span class="tag">Python</span>
+      <span class="tag">Git</span>
+      <span class="tag">工程实践</span>
+    </div>
+  </section>
+
+  <section class="fade d3">
+    <div class="label">联系我</div>
+    <div class="contact">
+      <a href="https://github.com/hunyunshengxia" target="_blank" rel="noopener">⌥ github.com/hunyunshengxia</a>
+      <span>✉ 联系方式不公开 · 可在 GitHub 留言</span>
+    </div>
+  </section>
+
+  <footer class="fade d4">
+    <span>© 2026 Jin · 由 GitHub Pages 托管</span>
+    <a href="https://github.com/hunyunshengxia/hunyunshengxia.github.io" target="_blank" rel="noopener">查看源码</a>
+  </footer>
+
+</div>
+</body>
+</html>
